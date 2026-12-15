@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A T M Mohiuddin | Computer Science Portfolio</title>
+  <meta name="description" content="Personal portfolio of A T M Mohiuddin, Computer Science student at Pacific States University." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Separated Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Ambient Background Glow Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand">
+        <span class="brand-badge">AM</span>
+        <span class="brand-text">A T M <strong>Mohiuddin</strong></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#playground" class="nav-link">Live Demo</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn btn-primary btn-sm" id="openResumeBtn" type="button">
+          <i class="fa-regular fa-file-lines"></i>
+          <span>View My Résumé</span>
+        </button>
+
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark or light mode" title="Toggle Theme">
+          <i class="fa-solid fa-sun" id="themeIcon"></i>
+        </button>
+
+        <button class="hamburger" id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#skills" class="mobile-link">Skills</a>
+      <a href="#projects" class="mobile-link">Projects</a>
+      <a href="#playground" class="mobile-link">Live Demo</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+      <button class="btn btn-primary mobile-resume-btn" id="mobileResumeBtn" type="button">
+        <i class="fa-regular fa-file-lines"></i> View My Résumé
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <main>
+    <section class="hero" id="home">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            Computer Science Student • Pacific States University
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I’m <span class="gradient-text">A T M Mohiuddin</span>
+          </h1>
+
+          <p class="hero-typing">
+            <span class="mono-prefix">&gt;_</span>
+            <span id="typedText"></span><span class="cursor">|</span>
+          </p>
+
+          <p class="hero-description">
+            I design and build clean, responsive web applications and structured Python programs.
+            Passionate about software engineering fundamentals, intuitive user interfaces, and turning
+            real-world problems into reliable code.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary btn-lg">
+              <span>Explore Projects</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <button class="btn btn-glass btn-lg" id="heroResumeBtn" type="button">
+              <i class="fa-regular fa-file-pdf"></i>
+              <span>View My Résumé</span>
+            </button>
+          </div>
+
+          <div class="hero-socials">
+            <a href="https://www.linkedin.com/in/mohiuddiiin?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+               target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="LinkedIn">
+              <i class="fa-brands fa-linkedin-in"></i> LinkedIn
+            </a>
+            <a href="https://github.com/Mohiuddiiin/Personal-Portfolio"
+               target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="GitHub">
+              <i class="fa-brands fa-github"></i> GitHub
+            </a>
+            <a href="https://www.facebook.com/m.mohiuddins?mibextid=wwXIfr&mibextid=wwXIfr"
+               target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Facebook">
+              <i class="fa-brands fa-facebook-f"></i> Facebook
+            </a>
+            <a href="https://www.instagram.com/mohiuddiiin?knvt=eDUyMXdiaW1iejd6&utm_source=qr"
+               target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Instagram">
+              <i class="fa-brands fa-instagram"></i> Instagram
+            </a>
+          </div>
+        </div>
+
+        <!-- Portrait Card with Floating Badges -->
+        <div class="hero-visual reveal delay-1">
+          <div class="portrait-wrapper">
+            <div class="portrait-ring"></div>
+            <div class="portrait-card">
+              <img
+                src="profile.jpg"
+                alt="Portrait of A T M Mohiuddin"
+                class="portrait-img"
+                onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';"
+              />
+              <div class="avatar-fallback" id="avatarFallback">
+                <span>AM</span>
+              </div>
+            </div>
+
+            <div class="floating-badge badge-top">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <div>
+                <strong>Pacific States University</strong>
+                <span>B.S. / Computer Science</span>
+              </div>
+            </div>
+
+            <div class="floating-badge badge-bottom">
+              <i class="fa-solid fa-code"></i>
+              <div>
+                <strong>Clean Code</strong>
+                <span>Python • HTML • CSS • JS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Animated Metrics Strip -->
+      <div class="container stats-strip reveal delay-2">
+        <div class="stat-card">
+          <span class="stat-number" data-target="6">0</span><span class="stat-plus">+</span>
+          <span class="stat-label">Academic & Web Projects</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" data-target="5">0</span><span class="stat-plus">+</span>
+          <span class="stat-label">Core Technologies</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" data-target="100">0</span><span class="stat-plus">%</span>
+          <span class="stat-label">Responsive & Accessible</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number" data-target="24">0</span><span class="stat-plus">/7</span>
+          <span class="stat-label">Curiosity for Learning</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT SECTION (BENTO GRID) ================= -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01. About Me</span>
+          <h2 class="section-title">Bridging Computer Science Theory with Practical Software</h2>
+          <p class="section-subtitle">
+            A closer look at my academic background, development philosophy, and career trajectory.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-large glass-card reveal">
+            <div class="card-icon"><i class="fa-solid fa-user-astronaut"></i></div>
+            <h3>Who I Am</h3>
+            <p>
+              I am <strong>A T M Mohiuddin</strong>, a dedicated Computer Science student at
+              <strong>Pacific States University</strong>. My focus lies in building structured software,
+              interactive web applications, and well-tested algorithms that prioritize both performance
+              and user experience.
+            </p>
+            <p>
+              Whether I am writing modular Python logic or crafting responsive front-end interfaces with
+              HTML, CSS, and JavaScript, I believe great software comes from readable code, thoughtful
+              design, and continuous iteration through testing and code reviews.
+            </p>
+          </article>
+
+          <article class="bento-card glass-card reveal delay-1">
+            <div class="card-icon"><i class="fa-solid fa-university"></i></div>
+            <h3>Academic Focus</h3>
+            <ul class="clean-list">
+              <li><i class="fa-solid fa-check"></i> Computer Science — Pacific States University</li>
+              <li><i class="fa-solid fa-check"></i> Programming & Problem Solving</li>
+              <li><i class="fa-solid fa-check"></i> Web Development & UI Architecture</li>
+              <li><i class="fa-solid fa-check"></i> Data Structures & Algorithms</li>
+            </ul>
+          </article>
+
+          <article class="bento-card glass-card reveal delay-1">
+            <div class="card-icon"><i class="fa-solid fa-compass"></i></div>
+            <h3>Career Interests</h3>
+            <ul class="clean-list">
+              <li><i class="fa-solid fa-bolt"></i> Full-Stack Web Development</li>
+              <li><i class="fa-solid fa-bolt"></i> Software Engineering & Automation</li>
+              <li><i class="fa-solid fa-bolt"></i> Interactive Front-End Design</li>
+              <li><i class="fa-solid fa-bolt"></i> Open-Source Collaboration (Git/GitHub)</li>
+            </ul>
+          </article>
+
+          <article class="bento-card bento-wide glass-card reveal delay-2">
+            <div class="timeline-header">
+              <div class="card-icon"><i class="fa-solid fa-route"></i></div>
+              <h3>Development Workflow</h3>
+            </div>
+            <div class="workflow-steps">
+              <div class="step-item">
+                <span class="step-num">01</span>
+                <h4>Plan & Structure</h4>
+                <p>Break requirements into modular components, semantic HTML, and clean logic.</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num">02</span>
+                <h4>Build & Animate</h4>
+                <p>Write maintainable CSS & JS with smooth transitions and mobile-first layouts.</p>
+              </div>
+              <div class="step-item">
+                <span class="step-num">03</span>
+                <h4>Test & Review</h4>
+                <p>Validate edge cases, test across desktop/mobile viewports, and refine from feedback.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS SECTION ================= -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02. Technical Toolkit</span>
+          <h2 class="section-title">Languages, Frameworks & Engineering Skills</h2>
+          <p class="section-subtitle">
+            Technologies and computer science concepts I apply in coursework and personal builds.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Column 1 -->
+          <div class="glass-card skill-group reveal">
+            <h3><i class="fa-solid fa-laptop-code"></i> Front-End Development</h3>
+
+            <div class="skill-bar-item">
+              <div class="skill-meta"><span>HTML5 & Semantic Accessibility</span><span>92%</span></div>
+              <div class="skill-track"><div class="skill-fill" data-width="92%"></div></div>
+            </div>
+
+            <div class="skill-bar-item">
+              <div class="skill-meta"><span>CSS3, Grid, Flexbox & Animations</span><span>88%</span></div>
+              <div class="skill-track"><div class="skill-fill" data-width="88%"></div></div>
+            </div>
+
+            <div class="skill-bar-item">
+              <div class="skill-meta"><span>JavaScript (ES6+, DOM & Events)</span><span>84%</span></div>
+              <div class="skill-track"><div class="skill-fill" data-width="84%"></div></div>
+            </div>
+          </div>
+
+          <!-- Column 2 -->
+          <div class="glass-card skill-group reveal delay-1">
+            <h3><i class="fa-solid fa-terminal"></i> Core Computer Science</h3>
+
+            <div class="skill-bar-item">
+              <div class="skill-meta"><span>Python Programming & Logic</span><span>88%</span></div>
+              <div class="skill-track"><div class="skill-fill" data-width="88%"></div></div>
+            </div>
+
+            <div class="skill-bar-item">
+              <div class="skill-meta"><span>Algorithms, Loops & Conditionals</span><span>86%</span></div>
+              <div class="skill-track"><div class="skill-fill" data-width="86%"></div></div>
+            </div>
+
+            <div class="skill-bar-item">
+              <div class="skill-meta"><span>Git, GitHub & GitHub Pages</span><span>85%</span></div>
+              <div class="skill-track"><div class="skill-fill" data-width="85%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tech Tag Cloud -->
+        <div class="tech-pills reveal delay-2">
+          <span class="tech-pill"><i class="fa-brands fa-python"></i> Python</span>
+          <span class="tech-pill"><i class="fa-brands fa-html5"></i> HTML5</span>
+          <span class="tech-pill"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+          <span class="tech-pill"><i class="fa-brands fa-js"></i> JavaScript</span>
+          <span class="tech-pill"><i class="fa-brands fa-git-alt"></i> Git</span>
+          <span class="tech-pill"><i class="fa-brands fa-github"></i> GitHub Pages</span>
+          <span class="tech-pill"><i class="fa-solid fa-database"></i> Data Structures</span>
+          <span class="tech-pill"><i class="fa-solid fa-mobile-screen"></i> Responsive UI</span>
+          <span class="tech-pill"><i class="fa-solid fa-bug-slash"></i> Debugging</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS SECTION (PRIMARY INTERACTIVE FEATURE) ================= -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">03. Featured Work</span>
+          <h2 class="section-title">Interactive Project Showcase</h2>
+          <p class="section-subtitle">
+            Filter projects by category or search by keyword. Click any card to inspect the technical details and concepts used.
+          </p>
+        </div>
+
+        <!-- Interactive Filter & Search Controls -->
+        <div class="project-controls glass-card reveal">
+          <div class="filter-buttons" role="group" aria-label="Filter projects by category">
+            <button class="filter-btn active" data-filter="all" type="button">All Projects</button>
+            <button class="filter-btn" data-filter="web" type="button">Web Dev</button>
+            <button class="filter-btn" data-filter="python" type="button">Python</button>
+            <button class="filter-btn" data-filter="algorithms" type="button">Algorithms</button>
+          </div>
+
+          <div class="search-wrapper">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="text"
+              id="projectSearch"
+              placeholder="Search projects (e.g., Python, CSS, Tic-Tac-Toe)..."
+              aria-label="Search projects"
+            />
+          </div>
+        </div>
+
+        <div class="project-status-bar reveal">
+          <span id="projectCount">Showing 4 of 4 projects</span>
+          <span class="code-badge"><i class="fa-solid fa-code-branch"></i> Powered by filterProjects() in script.js</span>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid" id="projectsGrid">
+          <!-- Project 1 -->
+          <article
+            class="project-card glass-card tilt-card reveal"
+            data-id="portfolio"
+            data-category="web"
+            data-title="Interactive Personal Portfolio Website"
+            data-tags="html css javascript responsive dark mode animation portfolio web"
+          >
+            <div class="project-banner banner-indigo">
+              <span class="project-category">Web Dev</span>
+              <i class="fa-solid fa-globe banner-icon"></i>
+            </div>
+            <div class="project-body">
+              <h3>Interactive Personal Portfolio</h3>
+              <p>
+                A responsive multi-file developer portfolio built with separated HTML, CSS, and JavaScript,
+                featuring real-time filtering, animated canvas particles, and a printable résumé modal.
+              </p>
+              <div class="project-tags">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>JavaScript</span>
+                <span>GitHub Pages</span>
+              </div>
+              <div class="project-footer">
+                <button class="btn-link view-details-btn" data-project="portfolio" type="button">
+                  View Details <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </button>
+                <a href="https://github.com/Mohiuddiiin/Personal-Portfolio" target="_blank" rel="noopener noreferrer" class="repo-link">
+                  <i class="fa-brands fa-github"></i> Repo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article
+            class="project-card glass-card tilt-card reveal delay-1"
+            data-id="tictactoe"
+            data-category="python"
+            data-title="2-Player Tic-Tac-Toe Game"
+            data-tags="python game tic tac toe loops conditionals validation cli logic"
+          >
+            <div class="project-banner banner-cyan">
+              <span class="project-category">Python</span>
+              <i class="fa-solid fa-gamepad banner-icon"></i>
+            </div>
+            <div class="project-body">
+              <h3>2-Player Tic-Tac-Toe Engine</h3>
+              <p>
+                A modular Python 2-player game featuring clean board rendering, input validation for
+                invalid or occupied moves, automatic win/draw detection, and a replay loop.
+              </p>
+              <div class="project-tags">
+                <span>Python</span>
+                <span>Functions</span>
+                <span>Loops</span>
+                <span>Conditionals</span>
+              </div>
+              <div class="project-footer">
+                <button class="btn-link view-details-btn" data-project="tictactoe" type="button">
+                  View Details <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </button>
+                <a href="#playground" class="repo-link">
+                  <i class="fa-solid fa-play"></i> Play Live
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article
+            class="project-card glass-card tilt-card reveal"
+            data-id="gpa"
+            data-category="algorithms"
+            data-title="Academic GPA & Grade Tracker"
+            data-tags="javascript algorithms gpa calculator coursework arrays sorting logic"
+          >
+            <div class="project-banner banner-violet">
+              <span class="project-category">Algorithms</span>
+              <i class="fa-solid fa-chart-line banner-icon"></i>
+            </div>
+            <div class="project-body">
+              <h3>Academic GPA & Grade Analyzer</h3>
+              <p>
+                A weighted GPA computation utility that processes course credits and letter grades,
+                computes cumulative standings, and flags honor-roll eligibility using structured arrays.
+              </p>
+              <div class="project-tags">
+                <span>Algorithms</span>
+                <span>Arrays</span>
+                <span>Conditionals</span>
+                <span>Validation</span>
+              </div>
+              <div class="project-footer">
+                <button class="btn-link view-details-btn" data-project="gpa" type="button">
+                  View Details <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </button>
+                <a href="https://github.com/Mohiuddiiin/Personal-Portfolio" target="_blank" rel="noopener noreferrer" class="repo-link">
+                  <i class="fa-brands fa-github"></i> Repo
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article
+            class="project-card glass-card tilt-card reveal delay-1"
+            data-id="taskmanager"
+            data-category="web"
+            data-title="Student Study Planner & Task Dashboard"
+            data-tags="html css javascript localstorage planner tasks ui web dom"
+          >
+            <div class="project-banner banner-emerald">
+              <span class="project-category">Web Dev</span>
+              <i class="fa-solid fa-list-check banner-icon"></i>
+            </div>
+            <div class="project-body">
+              <h3>Study Planner & Task Dashboard</h3>
+              <p>
+                A responsive semester planner designed to organize assignments, track completion progress,
+                and persist task states locally in the browser using the Web Storage API.
+              </p>
+              <div class="project-tags">
+                <span>DOM API</span>
+                <span>LocalStorage</span>
+                <span>CSS Grid</span>
+                <span>UX Design</span>
+              </div>
+              <div class="project-footer">
+                <button class="btn-link view-details-btn" data-project="taskmanager" type="button">
+                  View Details <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </button>
+                <a href="https://github.com/Mohiuddiiin/Personal-Portfolio" target="_blank" rel="noopener noreferrer" class="repo-link">
+                  <i class="fa-brands fa-github"></i> Repo
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Empty State (shown dynamically when no matches are found) -->
+        <div class="empty-state glass-card" id="emptyState" hidden>
+          <i class="fa-regular fa-folder-open"></i>
+          <h3>No matching projects found</h3>
+          <p>Try clearing your search term or switching back to all categories.</p>
+          <button class="btn btn-primary" id="resetFiltersBtn" type="button">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INTERACTIVE PLAYGROUND (LIVE 2-PLAYER TIC-TAC-TOE) ================= -->
+    <section class="section section-alt" id="playground">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">04. Interactive Demo</span>
+          <h2 class="section-title">Live 2-Player Tic-Tac-Toe</h2>
+          <p class="section-subtitle">
+            An interactive web adaptation of my Python 2-Player Tic-Tac-Toe logic—test the win-check loop and state handling directly below.
+          </p>
+        </div>
+
+        <div class="playground-grid reveal">
+          <div class="glass-card ttt-panel">
+            <div class="ttt-scoreboard">
+              <div class="score-box score-x">
+                <span>Player X</span>
+                <strong id="scoreX">0</strong>
+              </div>
+              <div class="score-box score-draw">
+                <span>Draws</span>
+                <strong id="scoreDraw">0</strong>
+              </div>
+              <div class="score-box score-o">
+                <span>Player O</span>
+                <strong id="scoreO">0</strong>
+              </div>
+            </div>
+
+            <div class="ttt-status" id="tttStatus">Player X's Turn</div>
+
+            <div class="ttt-board" id="tttBoard" role="grid" aria-label="Tic Tac Toe Board">
+              <button class="ttt-cell" data-index="0" type="button" aria-label="Cell 1"></button>
+              <button class="ttt-cell" data-index="1" type="button" aria-label="Cell 2"></button>
+              <button class="ttt-cell" data-index="2" type="button" aria-label="Cell 3"></button>
+              <button class="ttt-cell" data-index="3" type="button" aria-label="Cell 4"></button>
+              <button class="ttt-cell" data-index="4" type="button" aria-label="Cell 5"></button>
+              <button class="ttt-cell" data-index="5" type="button" aria-label="Cell 6"></button>
+              <button class="ttt-cell" data-index="6" type="button" aria-label="Cell 7"></button>
+              <button class="ttt-cell" data-index="7" type="button" aria-label="Cell 8"></button>
+              <button class="ttt-cell" data-index="8" type="button" aria-label="Cell 9"></button>
+            </div>
+
+            <div class="ttt-actions">
+              <button class="btn btn-primary" id="tttResetBtn" type="button">
+                <i class="fa-solid fa-rotate-right"></i> New Round
+              </button>
+              <button class="btn btn-glass" id="tttResetScoreBtn" type="button">
+                Reset Scores
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-card code-explainer">
+            <span class="mono-tag">script.js • Logic Highlights</span>
+            <h3>How the Interactive Features Work</h3>
+            <p>
+              Both the <strong>Project Filter</strong> and this <strong>Tic-Tac-Toe Engine</strong> are written
+              in clean vanilla JavaScript inside <code>script.js</code>—making them easy to trace during a code review:
+            </p>
+            <ul class="clean-list">
+              <li>
+                <i class="fa-solid fa-circle-check"></i>
+                <strong>Functions:</strong> <code>filterProjects()</code>, <code>handleCellClick()</code>, and <code>checkWinner()</code> encapsulate reusable logic.
+              </li>
+              <li>
+                <i class="fa-solid fa-circle-check"></i>
+                <strong>Loops:</strong> <code>for</code> loops iterate over every project card and all 8 winning board lines.
+              </li>
+              <li>
+                <i class="fa-solid fa-circle-check"></i>
+                <strong>Conditionals:</strong> <code>if / else</code> branches check category + search matches, occupied cells, wins, and draws.
+              </li>
+              <li>
+                <i class="fa-solid fa-circle-check"></i>
+                <strong>State & Persistence:</strong> Theme preferences save automatically via <code>localStorage</code>.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT SECTION ================= -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">05. Get in Touch</span>
+          <h2 class="section-title">Let’s Connect & Collaborate</h2>
+          <p class="section-subtitle">
+            Reach out via any of my social profiles or send a quick message using the form below.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="glass-card contact-info reveal">
+            <h3>Connect With Me</h3>
+            <p>
+              I am always open to connecting with fellow Computer Science students, professors,
+              and developers to discuss coursework, projects, or internships.
+            </p>
+
+            <div class="contact-links">
+              <a href="https://www.linkedin.com/in/mohiuddiiin?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+                 target="_blank" rel="noopener noreferrer" class="contact-card-link">
+                <i class="fa-brands fa-linkedin"></i>
+                <div>
+                  <strong>LinkedIn</strong>
+                  <span>linkedin.com/in/mohiuddiiin</span>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
+              </a>
+
+              <a href="https://github.com/Mohiuddiiin/Personal-Portfolio"
+                 target="_blank" rel="noopener noreferrer" class="contact-card-link">
+                <i class="fa-brands fa-github"></i>
+                <div>
+                  <strong>GitHub Repository</strong>
+                  <span>github.com/Mohiuddiiin/Personal-Portfolio</span>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
+              </a>
+
+              <a href="https://www.facebook.com/m.mohiuddins?mibextid=wwXIfr&mibextid=wwXIfr"
+                 target="_blank" rel="noopener noreferrer" class="contact-card-link">
+                <i class="fa-brands fa-facebook"></i>
+                <div>
+                  <strong>Facebook</strong>
+                  <span>facebook.com/m.mohiuddins</span>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
+              </a>
+
+              <a href="https://www.instagram.com/mohiuddiiin?knvt=eDUyMXdiaW1iejd6&utm_source=qr"
+                 target="_blank" rel="noopener noreferrer" class="contact-card-link">
+                <i class="fa-brands fa-instagram"></i>
+                <div>
+                  <strong>Instagram</strong>
+                  <span>@mohiuddiiin</span>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square link-arrow"></i>
+              </a>
+            </div>
+          </div>
+
+          <form class="glass-card contact-form reveal delay-1" id="contactForm" novalidate>
+            <h3>Send a Message</h3>
+            <div class="form-group">
+              <label for="contactName">Your Name</label>
+              <input type="text" id="contactName" name="name" placeholder="Jane Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email Address</label>
+              <input type="email" id="contactEmail" name="email" placeholder="jane@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="message" rows="4" placeholder="Hi Mohiuddin, I checked out your portfolio..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">
+              <i class="fa-regular fa-paper-plane"></i> Send Message
+            </button>
+            <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <a href="#home" class="brand">
+          <span class="brand-badge">AM</span>
+          <span class="brand-text">A T M <strong>Mohiuddin</strong></span>
+        </a>
+        <p class="footer-note">Computer Science • Pacific States University</p>
+      </div>
+
+      <div class="footer-actions">
+        <button class="btn btn-glass btn-sm" id="footerResumeBtn" type="button">
+          <i class="fa-regular fa-file-lines"></i> View My Résumé
+        </button>
+        <a href="https://github.com/Mohiuddiiin/Personal-Portfolio" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm">
+          <i class="fa-brands fa-github"></i> Source Code
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear"></span> A T M Mohiuddin. Built with separated HTML, CSS & JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- ================= RÉSUMÉ MODAL (PRINTABLE) ================= -->
+  <div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeTitle" hidden>
+    <div class="modal-dialog resume-dialog">
+      <div class="modal-header no-print">
+        <h2 id="resumeTitle"><i class="fa-regular fa-file-lines"></i> Curriculum Vitae / Résumé</h2>
+        <div class="modal-header-actions">
+          <button class="btn btn-primary btn-sm" id="printResumeBtn" type="button">
+            <i class="fa-solid fa-print"></i> Print / Save as PDF
+          </button>
+          <button class="icon-btn" id="closeResumeBtn" type="button" aria-label="Close résumé">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="resume-sheet" id="resumeSheet">
+        <div class="resume-top">
+          <div>
+            <h1>A T M MOHIUDDIN</h1>
+            <p class="resume-role">Computer Science Student • Software & Web Developer</p>
+          </div>
+          <div class="resume-contact-meta">
+            <span>Pacific States University</span>
+            <span>github.com/Mohiuddiiin/Personal-Portfolio</span>
+            <span>linkedin.com/in/mohiuddiiin</span>
+          </div>
+        </div>
+
+        <div class="resume-section">
+          <h3>Professional Summary</h3>
+          <p>
+            Motivated Computer Science student at Pacific States University with hands-on experience building
+            responsive web applications and structured Python programs. Skilled in semantic HTML5, modern CSS3,
+            interactive JavaScript, and algorithmic problem-solving, with a commitment to clean, readable, and
+            well-tested source code.
+          </p>
+        </div>
+
+        <div class="resume-section">
+          <h3>Education</h3>
+          <div class="resume-item">
+            <div class="resume-item-head">
+              <strong>Pacific States University</strong>
+              <span>Current</span>
+            </div>
+            <p class="resume-sub">Major: Computer Science</p>
+            <p>Relevant Focus: Web Development, Python Programming, Algorithms, Problem Solving, Software Design.</p>
+          </div>
+        </div>
+
+        <div class="resume-section">
+          <h3>Technical Skills</h3>
+          <p><strong>Languages:</strong> Python, JavaScript (ES6+), HTML5, CSS3</p>
+          <p><strong>Tools & Practices:</strong> Git, GitHub, GitHub Pages, Responsive Design, DOM Manipulation, Debugging & Code Review</p>
+        </div>
+
+        <div class="resume-section">
+          <h3>Selected Projects</h3>
+          <div class="resume-item">
+            <div class="resume-item-head">
+              <strong>Interactive Personal Portfolio Website</strong>
+              <span>HTML • CSS • JavaScript</span>
+            </div>
+            <p>Designed and published a responsive multi-file portfolio featuring real-time project filtering, search, dark/light theme persistence, animated UI components, and a printable résumé.</p>
+          </div>
+          <div class="resume-item">
+            <div class="resume-item-head">
+              <strong>2-Player Tic-Tac-Toe Engine</strong>
+              <span>Python & JavaScript</span>
+            </div>
+            <p>Implemented modular board rendering, input validation, winning-line loop verification, draw detection, and live interactive gameplay.</p>
+          </div>
+          <div class="resume-item">
+            <div class="resume-item-head">
+              <strong>Academic GPA & Grade Analyzer</strong>
+              <span>Algorithms • JavaScript</span>
+            </div>
+            <p>Built weighted credit and grade calculations with validation logic and structured data processing.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PROJECT DETAILS MODAL ================= -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" hidden>
+    <div class="modal-dialog project-modal-dialog">
+      <div class="modal-header">
+        <h2 id="projectModalTitle">Project Details</h2>
+        <button class="icon-btn" id="closeProjectModal" type="button" aria-label="Close project details">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="project-modal-body" id="projectModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Separated JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
